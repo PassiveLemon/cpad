@@ -18,7 +18,7 @@
       lib = pkgs.lib;
 
       targetPkgsDefault = with pkgs; [
-        gcc gnumake bear
+        gcc gnumake pkg-config bear
         libevdev cjson
         arduino-cli
       ];
@@ -39,21 +39,12 @@
             ${rootCheck}
             alias arduino-cli="arduino-cli ${arduino-config}"
             alias editor="lite-xl $PWD &"
-            alias nr="nix run"
           '';
         };
       };
       packages = {
         default = self'.packages.nimpad;
         nimpad = pkgs.callPackage ./package.nix { };
-        bear = pkgs.writeShellApplication {
-          name = "upload";
-          runtimeInputs = targetPkgsDefault;
-          text = ''
-            ${rootCheck}
-            bear -- make nimpad
-          '';
-        };
         upload = pkgs.writeShellApplication {
           name = "upload";
           runtimeInputs = with pkgs; [ arduino-cli ];

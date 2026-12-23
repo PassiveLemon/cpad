@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
 
     mkdir -p $out/bin
-    install -m755 nimpad $out/bin/
+    install -m755 main $out/bin/nimpad
 
     runHook postInstall
   '';

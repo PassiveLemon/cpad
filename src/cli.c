@@ -12,7 +12,6 @@ static struct argp_option options[] = {
   {"file", 'f', "FILE", 0, "Location of the configuration file" },
   {"lvl", 'l', "LVL", 0, "Logging level. One of debug, info (default), notice, warn, error, fatal, none" },
   {"port", 'p', "PORT", 0, "The serial port to use" },
-  { 0 }
 };
 
 static error_t parseOpt(int key, char *arg, struct argp_state *state) {

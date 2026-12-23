@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <argp.h>
 
 #include "config.h"
@@ -13,9 +14,11 @@ static Config parseConfig(Cli cli) {
   FILE *f = fopen(cli.file, "r");
   if (f == NULL) {
     printf("[ERROR] Unable to open the file\n");
+    exit(1);
   }
   fread(buf, 1, sizeof(buf), f);
   fclose(f);
+
   cJSON *json = cJSON_Parse(buf);
   if (json == NULL) {
     printf("[ERROR] Invalid json file\n");
@@ -33,15 +36,16 @@ static Config parseConfig(Cli cli) {
   cJSON_ArrayForEach(elem, json) {
     elemKey = elem->string;
     char *end;
-    int code = strtol(elemKey, &end, 10);
+    int index = strtol(elemKey, &end, 10);
     int type = cJSON_GetObjectItemCaseSensitive(elem, "keyType")->valueint;
     int repeat = cJSON_GetObjectItemCaseSensitive(elem, "keyRepeat")->valueint;
     char *action = cJSON_GetObjectItemCaseSensitive(elem, "keyAction")->valuestring;
-    Key key = { type, repeat, *action };
-    if (cli.lvl == 0) printf("[DEBUG] Key %d, type %d, repeat %d, action %s\n", code, type, repeat, action);
-    config.keys[code] = key;
+    Key key = { type, repeat, strdup(action) };
+    if (cli.lvl == 0) printf("[DEBUG] Key %d, type %d, repeat %d, action %s\n", index, type, repeat, action);
+    config.keys[index] = key;
   }
   cJSON_Delete(json);
+  config.cli = cli;
   return config;
 }
 
