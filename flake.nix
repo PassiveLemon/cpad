@@ -17,7 +17,14 @@
       pkgs = import inputs.nixpkgs { inherit system; };
       lib = pkgs.lib;
 
+      targetPkgsDefault = with pkgs; [
+        gcc gnumake bear
+        libevdev cjson
+        arduino-cli
+      ];
+
       rootCheck = "test -e ./flake.nix || (echo 'Run from root of repository' ; exit 1)";
+
       arduino-sketch = "nimpad";
       arduino-config = "--config-file ./arduino-cli.yaml";
       arduino-fqbn = "--fqbn arduino:avr:micro";
@@ -26,42 +33,25 @@
     {
       devShells = {
         default = pkgs.mkShell {
-          packages = with pkgs; [
-            nim nimlsp
-            nim_lk jq
-            arduino-cli
-          ];
+          packages = targetPkgsDefault;
           shellHook = ''
             set -e
             ${rootCheck}
-            nix run .#setup
             alias arduino-cli="arduino-cli ${arduino-config}"
             alias editor="lite-xl $PWD &"
             alias nr="nix run"
-            alias nimpad="nix run .#default -- -l=d -p=/dev/serial/by-id/usb-Arduino_LLC_Arduino_Micro-if00"
           '';
         };
       };
       packages = {
         default = self'.packages.nimpad;
         nimpad = pkgs.callPackage ./package.nix { };
-        setup = pkgs.writeShellApplication {
-          name = "setup";
-          runtimeInputs = with pkgs; [ nim_lk jq nimble ];
+        bear = pkgs.writeShellApplication {
+          name = "upload";
+          runtimeInputs = targetPkgsDefault;
           text = ''
             ${rootCheck}
-            echo "Updating Nim lock..."
-            nim_lk | jq --sort-keys > lock.json
-            echo "Installing nimble packages..."
-            nimble -l --nimbleDir:.nimble install -d > /dev/null
-          '';
-        };
-        compile = pkgs.writeShellApplication {
-          name = "compile";
-          runtimeInputs = with pkgs; [ arduino-cli ];
-          text = ''
-            ${rootCheck}
-            arduino-cli compile ${arduino-sketch} ${arduino-config} ${arduino-fqbn}
+            bear -- make nimpad
           '';
         };
         upload = pkgs.writeShellApplication {
@@ -70,6 +60,7 @@
           text = ''
             ${rootCheck}
             ${lib.getExe self'.packages.build};
+            arduino-cli compile ${arduino-sketch} ${arduino-config} ${arduino-fqbn}
             arduino-cli upload ${arduino-sketch} ${arduino-config} ${arduino-fqbn} ${arduino-port}
           '';
         };

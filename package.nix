@@ -1,20 +1,34 @@
 { lib
-, buildNimPackage
+, stdenv
+, cjson
 , libevdev
+, pkg-config
 }:
-buildNimPackage (finalAttrs: {
+stdenv.mkDerivation (finalAttrs: {
   pname = "nimpad";
-  version = "0.5.0";
+  version = "xxx";
 
   src = ./.;
 
   strictDeps = true;
 
-  lockFile = ./lock.json;
+  nativeBuildInputs = [
+    pkg-config
+  ];
 
   buildInputs = [
+    cjson
     libevdev
   ];
+
+  installPhase = ''
+    runHook preInstall
+
+    mkdir -p $out/bin
+    install -m755 nimpad $out/bin/
+
+    runHook postInstall
+  '';
 
   meta = with lib; {
     description = "A Nim based client for a DIY macropad";
