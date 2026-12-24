@@ -16,10 +16,11 @@ typedef struct Config {
   Key keys[KEYLIMIT];
 } Config;
 
+extern Config config;
+
 extern Cli parseCli(int argc, char *argv[]);
 extern Config initConfig(int argc, char *argv[]);
-
-extern Config config;
+extern void cleanupConfig(void);
 
 #endif
 

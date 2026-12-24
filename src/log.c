@@ -5,12 +5,14 @@
 #include "config.h"
 
 static void logMessage(char lvl[], int i, char text[]) {
+  char timestamp[80];
   if (config.cli.ts == 1) {
     time_t cur = time(0);
-    printf("[%s]", ctime(&cur));
+    struct tm *timeinfo = localtime(&cur);
+    strftime(timestamp, 80,"[%F-%I:%M%S]", timeinfo);
   }
-  printf("[%s] %s\n", lvl, text);
-  if (i == 5) exit(1);
+  printf("%s[%s] %s\n", timestamp, lvl, text);
+  if (i == 4) exit(1);
   if (i > 2) perror("");
 }
 

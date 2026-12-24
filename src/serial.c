@@ -12,23 +12,22 @@
 static int stream;
 
 void initStream(void) {
-	stream = open(config.cli.port, O_RDWR | O_NOCTTY );
+	stream = open(config.cli.port, O_RDWR | O_NOCTTY);
 	if (stream < 0) {
-		fatal("Failed to open serial connection");
-		close(stream);
-    exit(1);
+		error("Failed to open serial connection");
+		return;
 	}
 
 	struct termios tty;
   if (tcgetattr(stream, &tty) < 0) {
-    fatal("Failed to get tty");
+    error("Failed to get tty");
     close(stream);
-    exit(1);
+    return;
   }
   cfmakeraw(&tty);
   cfsetispeed(&tty, BAUDRATE);
   cfsetospeed(&tty, BAUDRATE);
-  
+
   tty.c_cflag &= ~CSIZE;
   tty.c_cflag |= CS8 | CLOCAL | CREAD;
   tty.c_cflag &= ~(PARENB | CSTOPB | CRTSCTS);
@@ -36,10 +35,11 @@ void initStream(void) {
   tty.c_cc[VTIME] = 0;
 
   if (tcsetattr(stream, TCSANOW, &tty) < 0) {
-    fatal("Failed to set tty settings");
+    error("Failed to set tty settings");
     close(stream);
-    exit(1);
+    return;
   }
+  info("Connected to pad");
 }
 
 void cleanupStream(void) {
@@ -56,6 +56,10 @@ void readStream(void) {
       int index = num / 10;
       KeyPress press = { index, (num - index * 10) };
       keyHandler(press);
+    } else {
+      error("Failed to read serial stream. Reconnecting...");
+      sleep(2);
+      break;
     }
   }
 }

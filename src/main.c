@@ -7,9 +7,10 @@ int main(int argc, char *argv[]) {
   config = initConfig(argc, argv);
 
   initDevice();
-  initStream();
-
-  readStream();
+  while (1) {
+    initStream();
+    readStream();
+  };
 
   cleanupDevice();
   cleanupStream();
