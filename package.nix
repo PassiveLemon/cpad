@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
 
     mkdir -p $out/bin
-    install -m755 cpad $out/bin/cpad
+    install -m755 out/cpad $out/bin/cpad
 
     runHook postInstall
   '';
