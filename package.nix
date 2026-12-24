@@ -5,7 +5,7 @@
 , pkg-config
 }:
 stdenv.mkDerivation (finalAttrs: {
-  pname = "nimpad";
+  pname = "cpad";
   version = "xxx";
 
   src = ./.;
@@ -25,19 +25,19 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
 
     mkdir -p $out/bin
-    install -m755 main $out/bin/nimpad
+    install -m755 main $out/bin/cpad
 
     runHook postInstall
   '';
 
   meta = with lib; {
-    description = "A Nim based client for a DIY macropad";
-    homepage = "https://github.com/PassiveLemon/nimpad";
-    changelog = "https://github.com/PassiveLemon/nimpad/releases/tag/${finalAttrs.version}";
+    description = "A C based client for a DIY macropad";
+    homepage = "https://github.com/PassiveLemon/cpad";
+    changelog = "https://github.com/PassiveLemon/cpad/releases/tag/${finalAttrs.version}";
     license = licenses.gpl3;
     maintainers = with maintainers; [ passivelemon ];
     platforms = [ "x86_64-linux" ];
-    mainProgram = "nimpad";
+    mainProgram = "cpad";
   };
 })
 

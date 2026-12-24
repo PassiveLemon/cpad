@@ -25,7 +25,7 @@
 
       rootCheck = "test -e ./flake.nix || (echo 'Run from root of repository' ; exit 1)";
 
-      arduino-sketch = "nimpad";
+      arduino-sketch = "cpad";
       arduino-config = "--config-file ./arduino-cli.yaml";
       arduino-fqbn = "--fqbn arduino:avr:micro";
       arduino-port = "--port /dev/serial/by-id/usb-Arduino_LLC_Arduino_Micro-if00";
@@ -43,8 +43,8 @@
         };
       };
       packages = {
-        default = self'.packages.nimpad;
-        nimpad = pkgs.callPackage ./package.nix { };
+        default = self'.packages.cpad;
+        cpad = pkgs.callPackage ./package.nix { };
         upload = pkgs.writeShellApplication {
           name = "upload";
           runtimeInputs = with pkgs; [ arduino-cli ];
