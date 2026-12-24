@@ -16,7 +16,7 @@ https://www.printables.com/model/1400774-macropad
 - You can get the package in my [flake repository](https://github.com/PassiveLemon/lemonake).
 ### Source:
 - Clone the repo, cd to src
-- Run `make install`
+- Build with `make install`
 - Edit the generated config file in your `~/.config/cpad/config.json`.
 - You can also supply a config file with `-f="<path to config.json>"`, and a serial port with `-p="<port>"`
 

@@ -6,7 +6,7 @@
 
 #include "config.h"
 
-const char *argp_program_version = "0.5.0";
+const char *argp_program_version = "0.6.0";
 
 static struct argp_option options[] = {
   {"timestamp", 't', 0, 0, "Print timestamps when logging" },
@@ -43,7 +43,7 @@ static error_t parseOpt(int key, char *arg, struct argp_state *state) {
 static struct argp argp = { options, parseOpt };
 
 Cli parseCli(int argc, char *argv[]) {
-  Cli cli = { "~/.config/nimpad/config.json", 1, "/dev/ttyACM0",  0 };
+  Cli cli = { "~/.config/cpad/config.json", 1, "/dev/ttyACM0",  0 };
   argp_parse(&argp, argc, argv, 0, 0, &cli);
   // Expand the file path
   wordexp_t expanded;

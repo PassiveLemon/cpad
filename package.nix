@@ -6,7 +6,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "cpad";
-  version = "xxx";
+  version = "0.6.0";
 
   src = ./.;
 
@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
 
     mkdir -p $out/bin
-    install -m755 main $out/bin/cpad
+    install -m755 cpad $out/bin/cpad
 
     runHook postInstall
   '';
